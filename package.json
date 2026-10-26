@@ -1,0 +1,197 @@
+{
+  "name": "kiva-runner",
+  "displayName": "KivaDB Runner",
+  "description": "Run KivaDB command files (.kva) from the editor and see the results live.",
+  "version": "1.0.0",
+  "publisher": "fomadev",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "images/icon.png",
+  "homepage": "https://github.com/fomadev/kiva-runner#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fomadev/kiva-runner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fomadev/kiva-runner/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "kivadb",
+    "kva",
+    "database",
+    "runner"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onLanguage:kva"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "kva",
+        "aliases": [
+          "KivaDB",
+          "kva"
+        ],
+        "extensions": [
+          ".kva"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "kivadb.runScript",
+        "title": "Run Script",
+        "category": "KivaDB",
+        "icon": "$(play)"
+      },
+      {
+        "command": "kivadb.runSelection",
+        "title": "Run Selected Lines",
+        "category": "KivaDB"
+      },
+      {
+        "command": "kivadb.stopScript",
+        "title": "Stop the Running Script",
+        "category": "KivaDB",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "kivadb.setRunnerPassword",
+        "title": "Set the Runner Password",
+        "category": "KivaDB"
+      },
+      {
+        "command": "kivadb.forgetRunnerPassword",
+        "title": "Forget the Runner Password",
+        "category": "KivaDB"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "kivadb.runScript",
+          "when": "editorLangId == kva",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "kivadb.runScript",
+          "when": "editorLangId == kva",
+          "group": "kivadb@1"
+        },
+        {
+          "command": "kivadb.runSelection",
+          "when": "editorLangId == kva",
+          "group": "kivadb@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "kivadb.runScript",
+          "when": "resourceExtname == .kva",
+          "group": "kivadb@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "kivadb.runScript",
+          "when": "editorLangId == kva"
+        },
+        {
+          "command": "kivadb.runSelection",
+          "when": "editorLangId == kva"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "kivadb.runScript",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorLangId == kva"
+      },
+      {
+        "command": "kivadb.runSelection",
+        "key": "ctrl+alt+enter",
+        "mac": "cmd+alt+enter",
+        "when": "editorLangId == kva"
+      }
+    ],
+    "configuration": {
+      "title": "KivaDB Runner",
+      "properties": {
+        "kivadb.runner.executable": {
+          "type": "string",
+          "default": "kivadb",
+          "description": "The kivadb executable: its name when it is in the PATH, or its full path.",
+          "scope": "machine-overridable"
+        },
+        "kivadb.runner.home": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "KivaDB home directory (`--home`). Empty: the default one, or the server already running."
+        },
+        "kivadb.runner.connect": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Run on a remote server, as `host:port` (`--connect`). Empty: the KivaDB of this computer."
+        },
+        "kivadb.runner.tls": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Encrypt the `connect` connection (`--tls`)."
+        },
+        "kivadb.runner.tlsFingerprint": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "SHA-256 fingerprint of the server certificate, as shown by `kivadb tls` (`--tls-fingerprint`)."
+        },
+        "kivadb.runner.user": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Log in as this user (`-u`). Its password is asked once and kept in VS Code's secret storage, never in the settings."
+        },
+        "kivadb.runner.workspace": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Workspace to run the file in (`-w`). Empty: your home workspace."
+        },
+        "kivadb.runner.keepGoing": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Run the rest of the file after a failing command (`--keep-going`)."
+        },
+        "kivadb.runner.saveBeforeRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save the file before running it."
+        },
+        "kivadb.runner.clearOutput": {
+          "type": "boolean",
+          "default": true,
+          "description": "Clear the KivaDB Runner output before each run."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "tsc -p .",
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w",
+    "test": "tsc -p . && node --test out/test/runner.test.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.9.3"
+  }
+}
